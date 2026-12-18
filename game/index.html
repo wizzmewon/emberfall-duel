@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a card game of falling stars</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="table-glow"></div>
+
+  <!-- Opponent hero -->
+  <header id="foe-bar" class="hero-bar">
+    <div class="portrait foe-portrait" id="foe-portrait" title="The Ashen Warden">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="42" r="26" fill="#2b2135"/><path d="M20 92 Q50 58 80 92 L80 100 L20 100 Z" fill="#3a2b4a"/><path d="M34 30 L26 8 L44 22 Z M66 30 L74 8 L56 22 Z" fill="#e8b34b"/><circle cx="41" cy="42" r="4" fill="#ff7a45"/><circle cx="59" cy="42" r="4" fill="#ff7a45"/><path d="M40 58 Q50 52 60 58" stroke="#e8b34b" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-name">THE ASHEN WARDEN</div>
+      <div class="hero-sub" id="foe-sub">Keeper of the last ember</div>
+    </div>
+    <div class="life-orb foe-life" id="foe-life"><span>30</span></div>
+    <div class="mana-row" id="foe-mana"></div>
+    <div id="foe-hand" class="foe-hand"></div>
+    <div class="deck-pile" id="foe-deck"><span>24</span></div>
+  </header>
+
+  <!-- Battlefield -->
+  <main id="board">
+    <section id="foe-board" class="board-row" aria-label="Opponent board"></section>
+    <div id="midline">
+      <div id="turn-banner">Your turn</div>
+      <div id="log-line">The duel begins.</div>
+      <button id="end-turn" type="button">END TURN <kbd>E</kbd></button>
+    </div>
+    <section id="my-board" class="board-row" aria-label="Your board"></section>
+  </main>
+
+  <!-- Player hero + hand -->
+  <footer id="my-bar">
+    <div class="portrait my-portrait" id="my-portrait" title="You, the Emberkeeper">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="42" r="26" fill="#f2c79b"/><path d="M18 96 Q50 60 82 96 L82 100 L18 100 Z" fill="#14532d"/><path d="M24 40 Q50 6 76 40 L70 26 Q50 12 30 26 Z" fill="#7c4a21"/><circle cx="41" cy="42" r="3.4" fill="#26221f"/><circle cx="59" cy="42" r="3.4" fill="#26221f"/><path d="M41 56 Q50 62 59 56" stroke="#26221f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 66 L56 78 L50 90 L44 78 Z" fill="#ffb347"/></svg>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-name">YOU · EMBERKEEPER</div>
+      <div class="hero-sub" id="my-sub">Score <b id="score">0</b> · Round <b id="round">1</b></div>
+    </div>
+    <div class="life-orb my-life" id="my-life"><span>30</span></div>
+    <div class="mana-row" id="my-mana"></div>
+    <div id="hand" aria-label="Your hand"></div>
+    <div class="deck-pile" id="my-deck"><span>24</span></div>
+  </footer>
+
+  <div id="hint">Click a card to play it · click a ready creature, then a target · keys <kbd>1</kbd>–<kbd>7</kbd> select · <kbd>E</kbd> end turn · <kbd>Esc</kbd> cancel</div>
+  <div id="fx-layer"></div>
+
+  <!-- Title screen -->
+  <div id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="title-suits"><span class="s-ember">▲</span><span class="s-wave">●</span><span class="s-grove">◆</span><span class="s-star">★</span></div>
+      <h1>EMBERFALL<br>DUEL</h1>
+      <p class="tagline">The stars are falling. Spend them wisely,<br>or the Ashen Warden takes the last ember.</p>
+      <div class="how">
+        <div><b>1</b> Play creatures &amp; spells with your mana gems.</div>
+        <div><b>2</b> Attack with ready creatures — <i>Guard</i> must be faced first.</div>
+        <div><b>3</b> Bring the Warden from <b>30 life</b> to zero before he does the same to you.</div>
+      </div>
+      <button id="start-btn" type="button">⚔&nbsp; BEGIN THE DUEL</button>
+      <div class="title-keys">Mouse or keyboard · <kbd>1</kbd>–<kbd>7</kbd> play a card · <kbd>E</kbd> end turn</div>
+    </div>
+    <div class="title-fan" id="title-fan"></div>
+  </div>
+
+  <!-- End screen -->
+  <div id="end-screen" class="overlay hidden">
+    <div class="title-card end-card">
+      <div id="end-emblem">★</div>
+      <h1 id="end-title">VICTORY</h1>
+      <p class="tagline" id="end-text">The last ember is yours.</p>
+      <div class="end-stats" id="end-stats"></div>
+      <button id="again-btn" type="button">↻&nbsp; DUEL AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
